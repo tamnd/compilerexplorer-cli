@@ -68,7 +68,7 @@ func (c *Client) Languages(ctx context.Context) ([]Language, error) {
 	}
 	out := make([]Language, len(wire))
 	for i, w := range wire {
-		out[i] = wireLangToLanguage(w)
+		out[i] = wireLangToLanguage(w, i+1)
 	}
 	return out, nil
 }
@@ -85,7 +85,7 @@ func (c *Client) Compilers(ctx context.Context, lang string) ([]Compiler, error)
 	}
 	out := make([]Compiler, len(wire))
 	for i, w := range wire {
-		out[i] = wireCompilerToCompiler(w)
+		out[i] = wireCompilerToCompiler(w, i+1)
 	}
 	return out, nil
 }
@@ -114,7 +114,7 @@ func (c *Client) Libraries(ctx context.Context, lang string) ([]Library, error) 
 	}
 	out := make([]Library, len(wire))
 	for i, w := range wire {
-		out[i] = wireLibraryToLibrary(w)
+		out[i] = wireLibraryToLibrary(w, i+1)
 	}
 	return out, nil
 }
